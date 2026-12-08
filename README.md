@@ -1,16 +1,47 @@
-# Gmail-reader
+# gmail-reader
+
 ![Gmailreader.png](Gmailreader.png)
 
-### Create dev.env
-Variables for the gmail:
-USERNAME=XXXXXXXXXX
-PASSWORD=XXXXXXXXXX
+Digging through hundreds of HTML email digests to copy article links and clean body text by hand wastes hours. `gmail-reader` connects to Gmail via IMAP, parses multipart HTML messages, extracts clean article URLs (Medium, Towards Data Science), and exports structured UTF-8 CSVs.
 
-### gmail_reader.py
-For reading Gmail and create csv file
+## Quickstart
 
-### stat.py
-For some statistics of messages (from csv file)
+Run the offline email-parsing quickstart (no Gmail credentials required):
 
-### visual.py
-For wordcloud visualization, creation of NER html files
+```bash
+python examples/quickstart.py
+```
+
+Run against a live Gmail inbox using an App Password:
+
+```bash
+USERNAME="your.email@gmail.com" PASSWORD="your-app-password" python gmail_reader.py
+```
+
+## Programmatic Usage
+
+```python
+from gmail_reader import extract_medium_urls, parse_email_bytes
+
+record = parse_email_bytes(raw_rfc822_bytes)
+urls = extract_medium_urls([record["html"]])
+```
+
+## Technical Architecture & Specialist Reference
+
+- **IMAP Fetcher (`fetch_gmail_messages`)**: Connects via `imaplib.IMAP4_SSL("imap.gmail.com")` and fetches recent `RFC822` payloads with guaranteed `close()`/`logout()` cleanup.
+- **MIME Parser (`parse_email_bytes`)**: Decodes RFC 2047 headers (`From`, `Subject`) and multipart `text/html` / `text/plain` bodies into normalized dictionaries.
+- **URL & Text Extraction (`extract_medium_urls`, `func.htmlToText`)**: Strips `<script>`/`<style>` tags via `BeautifulSoup` (`lxml`) and deduplicates domain-matched URLs without `?source=` tracking noise.
+
+## When NOT to Use
+
+- Do not use raw IMAP password auth on Google Workspace accounts where OAuth2 is enforced; use the Gmail REST API with OAuth2 instead.
+- Do not commit `USERNAME` or `PASSWORD` credentials into source files or environment logs.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
+
+## License
+
+See [LICENSE](LICENSE).
