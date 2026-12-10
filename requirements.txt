@@ -2,7 +2,7 @@ spacy~=2.3.2
 spacy-lookups-data
 tika
 newspaper3k
-wordcloud~=1.8.0
+wordcloud~=1.9.6
 langdetect~=1.0.8
 bs4~=0.0.1
 requests 
