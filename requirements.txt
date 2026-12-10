@@ -13,7 +13,7 @@ nltk~=3.10
 matplotlib~=3.11.2
 numpy~=2.5.5
 seaborn~=0.13.2
-pytz~=2020.1
+pytz~=2026.6
 beautifulsoup4~=4.15.0
 textblob
 textatistic
