@@ -58,7 +58,9 @@ def test_fetch_gmail_messages_with_mocked_imap(tmp_path: Path) -> None:
     mock_imap.fetch.return_value = ("OK", [(b"1 (RFC822)", raw)])
 
     with patch("imaplib.IMAP4_SSL", return_value=mock_imap):
-        records = gmail_reader.fetch_gmail_messages("user@example.com", "app-pass", limit=1)
+        records = gmail_reader.fetch_gmail_messages(
+            "user@example.com", "app-pass", limit=1
+        )
 
     assert len(records) == 1
     assert records[0]["subject"] == "Python Weekly Digest"

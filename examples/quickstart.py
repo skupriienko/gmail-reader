@@ -1,13 +1,13 @@
 """Runnable offline quickstart for gmail-reader."""
 
+import sys
 from email.message import EmailMessage
 from pathlib import Path
-import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import gmail_reader  # noqa: E402
+import gmail_reader
 
 
 def main() -> None:
@@ -15,7 +15,7 @@ def main() -> None:
     msg["Subject"] = "Medium Python Digest"
     msg["From"] = "noreply@medium.com"
     msg.add_alternative(
-        '<html><body><p>Featured:</p>'
+        "<html><body><p>Featured:</p>"
         '<a href="https://medium.com/@dev/clean-python-architecture-patterns-for-2026-123456?source=digest">Link</a>'
         "</body></html>",
         subtype="html",

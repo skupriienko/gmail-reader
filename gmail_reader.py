@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import email
-from email.header import decode_header
 import imaplib
 import os
-from pathlib import Path
 import re
-from typing import Sequence
+from collections.abc import Sequence
+from email.header import decode_header
+from pathlib import Path
 
 import pandas as pd
 
@@ -86,7 +86,11 @@ def extract_medium_urls(
     for html in html_texts:
         for raw_url in URL_PATTERN.findall(html):
             cleaned = re.sub(r"\?source.+", "", raw_url)
-            if cleaned.startswith(sites) and len(cleaned) > min_length and cleaned not in seen:
+            if (
+                cleaned.startswith(sites)
+                and len(cleaned) > min_length
+                and cleaned not in seen
+            ):
                 seen.add(cleaned)
                 unique.append(cleaned)
     return unique
@@ -98,13 +102,15 @@ def build_emails_dataframe(records: Sequence[dict[str, str]]) -> pd.DataFrame:
     for idx, rec in enumerate(records, start=1):
         cleaned = cleaning_raw_text(rec.get("body_text", ""))
         cleaned = cleaned.lstrip("\t").lstrip("\n")
-        rows.append({
-            "index": idx,
-            "from": rec.get("from", ""),
-            "subject": rec.get("subject", ""),
-            "body_text": rec.get("body_text", ""),
-            "txt": cleaned,
-        })
+        rows.append(
+            {
+                "index": idx,
+                "from": rec.get("from", ""),
+                "subject": rec.get("subject", ""),
+                "body_text": rec.get("body_text", ""),
+                "txt": cleaned,
+            }
+        )
     return pd.DataFrame(rows)
 
 
@@ -135,11 +141,11 @@ def fetch_gmail_messages(
     finally:
         try:
             imap.close()
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
         try:
             imap.logout()
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
 
 
@@ -148,7 +154,9 @@ def main(output_dir: str | Path = "result_csv", limit: int = 20) -> Path:
     username = os.environ.get("USERNAME", "")
     password = os.environ.get("PASSWORD", "")
     if not username or not password:
-        raise RuntimeError("Set USERNAME and PASSWORD environment variables to fetch Gmail.")
+        raise RuntimeError(
+            "Set USERNAME and PASSWORD environment variables to fetch Gmail."
+        )
     records = fetch_gmail_messages(username, password, limit=limit)
     df = build_emails_dataframe(records)
     return create_csv(df, "data", output_dir=output_dir)

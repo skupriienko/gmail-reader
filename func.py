@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import datetime
-from pathlib import Path
 import urllib.request
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from bs4 import BeautifulSoup
 import pandas as pd
+from bs4 import BeautifulSoup
 
 DEFAULT_HEADERS = {
     "User-Agent": (
@@ -22,9 +22,9 @@ DEFAULT_HEADERS = {
 
 def create_timestamp(now: datetime.datetime | None = None) -> str:
     """Return a ``DD-MM-YYYY_HH-MM`` timestamp in the Europe/Kyiv timezone."""
-    utc_now = now or datetime.datetime.now(tz=datetime.timezone.utc)
+    utc_now = now or datetime.datetime.now(tz=datetime.UTC)
     if utc_now.tzinfo is None:
-        utc_now = utc_now.replace(tzinfo=datetime.timezone.utc)
+        utc_now = utc_now.replace(tzinfo=datetime.UTC)
     kyiv_now = utc_now.astimezone(ZoneInfo("Europe/Kyiv"))
     return kyiv_now.strftime("%d-%m-%Y_%H-%M")
 
@@ -47,7 +47,7 @@ def create_csv(
 def url_request(url: str, timeout: int = 15) -> str:
     """Fetch UTF-8 content from ``url`` with an explicit timeout."""
     request = urllib.request.Request(url, headers=DEFAULT_HEADERS)
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with urllib.request.urlopen(request, timeout=timeout) as response:  # nosec B310
         status_code = getattr(response, "status", 200)
         if not (200 <= status_code < 300):
             raise RuntimeError(f"Unexpected HTTP status {status_code} for {url}")
@@ -88,6 +88,6 @@ def read_html_files(paths: list[str | Path] | None = None) -> list[str]:
         try:
             parsed = read_html(file_path)
             results.append(cleaning_raw_text(str(parsed.get("content", ""))))
-        except Exception:
+        except Exception:  # noqa: BLE001
             print(f"Something is wrong with reading HTML file #{i}")
     return results
