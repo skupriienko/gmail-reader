@@ -10,7 +10,7 @@ pandas~=3.1.2
 pytz~=2026.6
 requests
 seaborn~=0.13.2
-spacy~=3.8.18
+spacy~=3.8.21
 spacy-lookups-data
 stop-words
 textatistic
