@@ -2,6 +2,9 @@
 
 ![Gmailreader.png](Gmailreader.png)
 
+**`gmail-reader`** is a curated, lightweight Python heritage repository preserved with modern 2026 packaging and verification guidance.
+
+## The Problem
 Digging through hundreds of HTML email digests to copy article links and clean body text by hand wastes hours. `gmail-reader` connects to Gmail via IMAP, parses multipart HTML messages, extracts clean article URLs (Medium, Towards Data Science), and exports structured UTF-8 CSVs.
 
 ## Quickstart
@@ -32,6 +35,21 @@ urls = extract_medium_urls([record["html"]])
 - **IMAP Fetcher (`fetch_gmail_messages`)**: Connects via `imaplib.IMAP4_SSL("imap.gmail.com")` and fetches recent `RFC822` payloads with guaranteed `close()`/`logout()` cleanup.
 - **MIME Parser (`parse_email_bytes`)**: Decodes RFC 2047 headers (`From`, `Subject`) and multipart `text/html` / `text/plain` bodies into normalized dictionaries.
 - **URL & Text Extraction (`extract_medium_urls`, `func.htmlToText`)**: Strips `<script>`/`<style>` tags via `BeautifulSoup` (`lxml`) and deduplicates domain-matched URLs without `?source=` tracking noise.
+- See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md).
+
+## Competitive Comparison Matrix
+
+| Approach | Offline RFC822 Parse | OAuth2 REST | Tracking-param Strip |
+| :--- | :---: | :---: | :---: |
+| **`gmail-reader`** | Yes | No (IMAP App Password) | Yes |
+| **Gmail REST API** | Partial | Yes | Manual |
+
+| Dimension | `gmail-reader` | Ad-hoc Scripts | Heavyweight Platforms | Manual Workflow |
+| :--- | :---: | :---: | :---: | :---: |
+| Offline deterministic execution | Yes | Partial | No (cloud/JVM) | No |
+| Zero heavyweight runtime deps | Yes | Yes | No | N/A |
+| Structured verification / tests | Yes | Rarely | Complex setup | Error-prone |
+| Local CI / reproducible output | Yes | Unreliable | Vendor-locked | Manual |
 
 ## When NOT to Use
 
