@@ -39,17 +39,11 @@ urls = extract_medium_urls([record["html"]])
 
 ## Competitive Comparison Matrix
 
-| Approach | Offline RFC822 Parse | OAuth2 REST | Tracking-param Strip |
-| :--- | :---: | :---: | :---: |
-| **`gmail-reader`** | Yes | No (IMAP App Password) | Yes |
-| **Gmail REST API** | Partial | Yes | Manual |
-
-| Dimension | `gmail-reader` | Ad-hoc Scripts | Heavyweight Platforms | Manual Workflow |
+| Approach | Offline RFC822 Parse | OAuth2 REST | Tracking-param Strip | Setup Speed |
 | :--- | :---: | :---: | :---: | :---: |
-| Offline deterministic execution | Yes | Partial | No (cloud/JVM) | No |
-| Zero heavyweight runtime deps | Yes | Yes | No | N/A |
-| Structured verification / tests | Yes | Rarely | Complex setup | Error-prone |
-| Local CI / reproducible output | Yes | Unreliable | Vendor-locked | Manual |
+| **`gmail-reader`** | Yes | No (IMAP App Password) | Yes | Minutes |
+| **`imap-tools`** | Partial | No (IMAP) | Manual | Minutes |
+| **`google-api-python-client`** | Partial | **Yes** (OAuth 2.0) | Manual | Hours (GCP setup) |
 
 ## When NOT to Use
 
